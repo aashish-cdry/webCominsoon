@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aashish404 - Smart Educational Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2d3748;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '$ ';
+            color: #4299e1;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #2d3748;
+            background: #e2e8f0;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .coming-soon {
+            font-size: 1.2rem;
+            color: #4299e1;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .platform-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+        }
+
+        .platform-subtitle {
+            font-size: 1.3rem;
+            color: #718096;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .typewriter-container {
+            min-height: 300px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .typewriter-content {
+            text-align: left;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .typewriter-line {
+            font-size: 1rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            min-height: 1.5rem;
+            font-weight: 400;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .typewriter-line.visible {
+            opacity: 1;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #4299e1;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .tech-info {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #edf2f7;
+            border-radius: 8px;
+            border: 1px solid #cbd5e0;
+        }
+
+        .tech-info h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .tech-info h3::before {
+            content: '// ';
+            color: #4299e1;
+        }
+
+        .tech-tags {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            padding: 0.5rem 1rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            color: #4a5568;
+            font-size: 0.85rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            border-color: #4299e1;
+            color: #2d3748;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background: #f7fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-text {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #4299e1;
+        }
+
+        .copyright {
+            color: #a0aec0;
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .platform-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            main {
+                padding: 2rem 1rem;
+            }
+            
+            .typewriter-container {
+                padding: 1.5rem;
+            }
+            
+            .tech-tags {
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">aashish404</a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <div class="coming-soon">Coming Soon</div>
+            <h1 class="platform-title">aashish404</h1>
+            <p class="platform-subtitle">Smart Educational Platform</p>
+            
+            <div class="typewriter-container">
+                <div class="typewriter-content">
+                    <div class="typewriter-line" id="line1"></div>
+                    <div class="typewriter-line" id="line2"></div>
+                    <div class="typewriter-line" id="line3"></div>
+                    <div class="typewriter-line" id="line4"></div>
+                    <div class="typewriter-line" id="line5"></div>
+                    <span class="cursor" id="cursor"></span>
+                </div>
+            </div>
+
+            <div class="tech-info">
+                <h3>Built with modern technology stack</h3>
+                <div class="tech-tags">
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">AI/ML</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">MongoDB</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">Crafting the future of education through innovative technology</p>
+            <div class="social-links">
+                <a href="#" class="social-link">GitHub</a>
+                <a href="#" class="social-link">LinkedIn</a>
+                <a href="#" class="social-link">Twitter</a>
+                <a href="#" class="social-link">Email</a>
+            </div>
+            <p class="copyright">© 2025 aashish404. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        class LineByLineTypewriter {
+            constructor() {
+                this.messages = [
+                    "Thanks for your excitement towards this platform and showing genuine interest.",
+                    "We truly appreciate your patience as we build something extraordinary for learners.",
+                    "Our smart educational platform will be live on the internet very soon.",
+                    "Your support and enthusiasm mean everything to us during this journey.",
+                    "We can't wait to share the innovative learning experience we're creating for you."
+                ];
+                this.currentMessage = 0;
+                this.currentLine = 0;
+                this.currentChar = 0;
+                this.isTyping = true;
+                this.isDeleting = false;
+                this.cursor = document.getElementById('cursor');
+                this.lines = [
+                    document.getElementById('line1'),
+                    document.getElementById('line2'),
+                    document.getElementById('line3'),
+                    document.getElementById('line4'),
+                    document.getElementById('line5')
+                ];
+            }
+
+            start() {
+                this.typeCurrentLine();
+            }
+
+            typeCurrentLine() {
+                const currentMessage = this.messages[this.currentMessage];
+                const currentLineElement = this.lines[this.currentLine];
+
+                if (this.isDeleting) {
+                    // Deleting mode - erase all lines from bottom to top
+                    if (this.currentLine >= 0) {
+                        this.lines[this.currentLine].textContent = '';
+                        this.lines[this.currentLine].classList.remove('visible');
+                        this.currentLine--;
+                        
+                        if (this.currentLine < 0) {
+                            // All lines deleted, start next message
+                            this.isDeleting = false;
+                            this.currentMessage = (this.currentMessage + 1) % this.messages.length;
+                            this.currentLine = 0;
+                            this.currentChar = 0;
+                            setTimeout(() => this.typeCurrentLine(), 500);
+                        } else {
+                            setTimeout(() => this.typeCurrentLine(), 100);
+                        }
+                    }
+                    return;
+                }
+
+                if (this.currentChar < currentMessage.length) {
+                    // Typing current line
+                    currentLineElement.textContent = currentMessage.substring(0, this.currentChar + 1);
+                    currentLineElement.classList.add('visible');
+                    this.currentChar++;
+                    
+                    // Move cursor to current line
+                    currentLineElement.appendChild(this.cursor);
+                    
+                    setTimeout(() => this.typeCurrentLine(), 80);
+                } else {
+                    // Current line complete
+                    if (this.currentLine < this.messages.length - 1) {
+                        // Move to next line
+                        this.currentLine++;
+                        this.currentMessage++;
+                        this.currentChar = 0;
+                        
+                        if (this.currentMessage < this.messages.length) {
+                            setTimeout(() => this.typeCurrentLine(), 200);
+                        } else {
+                            // All lines typed, start deleting after pause
+                            setTimeout(() => {
+                                this.isDeleting = true;
+                                this.currentMessage = 0; // Reset to first message
+                                this.currentLine = this.messages.length - 1; // Start deleting from last line
+                                this.typeCurrentLine();
+                            }, 2000);
+                        }
+                    } else {
+                        // All lines for this cycle complete, start deleting
+                        setTimeout(() => {
+                            this.isDeleting = true;
+                            this.currentMessage = 0; // Reset to first message
+                            this.currentLine = this.messages.length - 1; // Start deleting from last line
+                            this.typeCurrentLine();
+                        }, 2000);
+                    }
+                }
+            }
+        }
+
+        // Initialize typewriter effect
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const typewriter = new LineByLineTypewriter();
+                typewriter.start();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
